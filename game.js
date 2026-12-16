@@ -1,6 +1,6 @@
 "use strict";
 /* =====================================================================
-   CALANDA: ROMPIDA — sandbox urbano original en el navegador
+   BUÑUEL CITY CLASSIC — sandbox urbano 2D original en el navegador
    Recreación estilizada de Calanda (Teruel): no es cartografía GIS,
    pero respeta la orientación y los lugares reales del pueblo.
    Sin dependencias: Canvas 2D + WebAudio. Listo para GitHub Pages.

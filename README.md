@@ -1,6 +1,7 @@
-# Calanda: Rompida 🥁🍑
+# Buñuel City Classic 🥁🍑
 
-Videojuego web **original** de mundo abierto (sandbox urbano) ambientado en una
+Videojuego web 2D **original** de mundo abierto (sandbox urbano), la versión
+clásica de **Buñuel City**, ambientado en una
 **recreación estilizada de Calanda, Teruel**. Sin dependencias ni build: HTML,
 CSS y JavaScript con Canvas 2D y WebAudio. Se juega en el navegador, en
 ordenador y en móvil.
@@ -63,12 +64,12 @@ y claxon a la derecha.
 
 ## Publicar en GitHub Pages
 
-1. Crea un repositorio en GitHub (por ejemplo `calanda-rompida`) y sube estos
+1. Crea un repositorio en GitHub (por ejemplo `bunuel-city-classic`) y sube estos
    archivos a la rama `main`.
 2. En **Settings → Pages**, elige *GitHub Actions* como fuente. El workflow
    incluido (`.github/workflows/pages.yml`) publica el sitio en cada push.
    - Alternativa sin workflow: *Deploy from a branch* → `main` / `/ (root)`.
-3. El juego quedará en `https://<tu-usuario>.github.io/calanda-rompida/`.
+3. El juego quedará en `https://<tu-usuario>.github.io/bunuel-city-classic/`.
 
 No hay paso de compilación: lo que hay en el repo es lo que se sirve.
 
