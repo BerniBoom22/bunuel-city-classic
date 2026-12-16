@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Calanda: Rompida — Sandbox en el Bajo Aragón</title>
+<meta name="description" content="Videojuego web original de mundo abierto ambientado en una recreación estilizada de Calanda, Teruel. Recorre la Plaza de España, la huerta del Guadalope, Los Arcos y el embalse a pie o en coche.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="game-wrap">
+  <canvas id="game"></canvas>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div id="hud-top-left">
+      <canvas id="minimap" width="180" height="180"></canvas>
+      <div id="zone-label">Plaza de España</div>
+    </div>
+    <div id="hud-top-right">
+      <div id="stars" title="Nivel de búsqueda"></div>
+      <div id="money">0 €</div>
+      <div id="clock">10:00</div>
+      <div id="health-bar"><div id="health-fill"></div><span id="health-text">100</span></div>
+      <div id="speed" class="hidden">0 km/h</div>
+    </div>
+    <div id="mission-box" class="hidden">
+      <div id="mission-title">Reparto de melocotones</div>
+      <div id="mission-text"></div>
+      <div id="mission-timer"></div>
+    </div>
+    <div id="toast" class="hidden"></div>
+    <div id="poi-card" class="hidden">
+      <div id="poi-name"></div>
+      <div id="poi-desc"></div>
+    </div>
+    <div id="prompt" class="hidden"></div>
+    <div id="hud-buttons">
+      <button id="btn-mute" title="Silencio (M)">🔊</button>
+      <button id="btn-pause" title="Pausa (P)">⏸</button>
+      <button id="btn-map" title="Mapa completo (Tab)">🗺</button>
+    </div>
+  </div>
+
+  <!-- Controles táctiles -->
+  <div id="touch" class="hidden">
+    <div id="joystick"><div id="joystick-knob"></div></div>
+    <div id="touch-buttons">
+      <button data-btn="action">E</button>
+      <button data-btn="run">🏃</button>
+      <button data-btn="brake">🛑</button>
+      <button data-btn="horn">📯</button>
+    </div>
+  </div>
+
+  <!-- Pantalla de inicio -->
+  <div id="start-screen">
+    <div class="panel">
+      <div class="kicker">BAJO ARAGÓN · TERUEL</div>
+      <h1>CALANDA<br><span>ROMPIDA</span></h1>
+      <p class="tagline">Un sandbox original en un pueblo de tambores, melocotones y piedra.
+      Recorre la Plaza de España, baja a la huerta del Guadalope, cruza Los Arcos
+      y date una vuelta hasta el embalse. A pie o en coche, tú mandas.</p>
+      <button id="btn-play">▶ &nbsp;Jugar</button>
+      <div class="controls-grid">
+        <div><kbd>W A S D</kbd> / flechas</div><div>Moverse · conducir</div>
+        <div><kbd>Shift</kbd></div><div>Correr</div>
+        <div><kbd>E</kbd></div><div>Entrar / salir del coche · interactuar</div>
+        <div><kbd>Espacio</kbd></div><div>Freno de mano / derrape</div>
+        <div><kbd>H</kbd></div><div>Claxon</div>
+        <div><kbd>Tab</kbd></div><div>Mapa completo</div>
+        <div><kbd>P</kbd> / <kbd>Esc</kbd></div><div>Pausa</div>
+        <div><kbd>M</kbd></div><div>Silencio</div>
+      </div>
+      <p class="small">En móvil: joystick virtual y botones en pantalla.
+      Recoge melocotones en la huerta, haz repartos y no te metas en líos… o sí.</p>
+    </div>
+  </div>
+
+  <!-- Pausa -->
+  <div id="pause-screen" class="hidden">
+    <div class="panel small-panel">
+      <h2>Pausa</h2>
+      <p>El tambor descansa un momento.</p>
+      <button id="btn-resume">Seguir jugando</button>
+      <button id="btn-restart" class="secondary">Reiniciar partida</button>
+    </div>
+  </div>
+
+  <!-- Mapa completo -->
+  <div id="bigmap-screen" class="hidden">
+    <canvas id="bigmap" width="900" height="650"></canvas>
+    <div class="bigmap-hint">Pulsa <kbd>Tab</kbd> o toca para cerrar</div>
+  </div>
+
+  <div id="fade"></div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
