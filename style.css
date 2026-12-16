@@ -107,3 +107,54 @@ html,body { width:100%; height:100%; overflow:hidden; background:#1a140d;
   #poi-card { bottom:238px; }
   #mission-box { top:128px; }
 }
+
+/* ---------- Classic Plus: consistencia con la versión 3D ---------- */
+#eyes{font-size:19px;font-weight:900;color:#ffe9a8}
+#pin-label{font-size:12px;font-weight:800;color:#e5c7ff;text-shadow:0 2px 5px #000}
+#fps,#saved{font-size:12px;font-weight:800;opacity:.92}
+#banner{position:absolute;top:18%;left:50%;transform:translateX(-50%);z-index:7;
+ background:linear-gradient(180deg,#b51f1f,#7d1111);border:2px solid #ffd2c2;border-radius:14px;
+ padding:13px 24px;font-size:clamp(17px,3vw,24px);font-weight:900;text-align:center;
+ box-shadow:0 12px 36px rgba(0,0,0,.65);max-width:92vw}
+#mission-dialog{font-size:13px;font-style:italic;opacity:.92;margin-top:5px;line-height:1.4}
+#hud-buttons button.pulse{animation:pulseBtn .55s infinite alternate;background:rgba(255,143,31,.85)}
+@keyframes pulseBtn{from{transform:scale(1)}to{transform:scale(1.14)}}
+#touch-buttons{grid-template-columns:76px 64px}
+#touch-buttons .big-action{width:76px;height:76px;font-size:34px;background:rgba(255,143,31,.72)}
+.game-logo{width:min(520px,86vw);max-height:52vh;object-fit:contain;filter:drop-shadow(0 14px 28px rgba(0,0,0,.55))}
+.pause-logo{width:min(230px,64vw);max-height:22vh;object-fit:contain}
+.start-panel{max-width:620px}
+.pause-panel{width:min(680px,94vw);max-height:94vh;overflow-y:auto;background:rgba(24,16,8,.88);
+ border:1px solid rgba(255,190,90,.45);border-radius:20px;padding:18px}
+.pause-panel button{width:min(460px,88vw);padding:12px 22px;font-size:17px}
+.pause-panel button.danger{border-color:rgba(255,110,90,.75)}
+#pause-section{text-align:left;line-height:1.55;font-size:15px}
+#pause-section h2{text-align:center;font-size:30px;margin:8px 0 14px}
+#pause-section h3{color:#ffbe5a;margin:16px 0 6px}
+#pause-section ul{padding-left:22px}
+#pause-section .setting{display:flex;justify-content:space-between;gap:14px;align-items:center;
+ padding:9px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+#pause-section .setting button{width:auto;margin:0;padding:8px 16px;font-size:14px}
+#choice-screen{position:absolute;inset:0;z-index:12;display:flex;align-items:flex-end;justify-content:center;
+ padding:18px;background:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.55))}
+.choice-panel{width:min(680px,96vw);background:rgba(22,15,8,.94);border:2px solid rgba(255,190,90,.7);
+ border-radius:20px;padding:20px;box-shadow:0 18px 55px rgba(0,0,0,.7)}
+#choice-name{font-size:24px;font-weight:900;color:#ffbe5a}
+#choice-text{font-size:20px;line-height:1.45;margin:10px 0 16px}
+#choice-options{display:grid;gap:10px}
+#choice-options button{width:100%;margin:0;padding:13px 18px;font-size:17px;text-align:left}
+#choice-options button.selected{outline:3px solid #fff;filter:brightness(1.12)}
+#death-screen{position:absolute;inset:0;z-index:13;background:radial-gradient(ellipse,rgba(90,0,0,.72),#000 72%);
+ display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+#death-screen div{font-size:clamp(48px,12vw,110px);font-weight:900;letter-spacing:8px;color:#c62828;
+ text-shadow:0 8px 34px #000}
+.bigmap-toolbar{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:2;
+ display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;width:96vw;
+ text-shadow:0 2px 6px #000}
+.bigmap-toolbar button{border:2px solid rgba(255,255,255,.65);background:rgba(0,0,0,.62);color:#fff;
+ border-radius:999px;padding:8px 14px;font-weight:800;cursor:pointer}
+.bigmap-toolbar button.active{background:#7b3ff2}
+#bigmap{margin-top:44px;max-height:82vh}
+a{color:#ffcf87;font-weight:800}
+@media(max-width:640px){#banner{top:24%}#choice-text{font-size:18px}.pause-panel{padding:12px}}
+body.contrast #game{filter:contrast(1.16) saturate(1.18)}

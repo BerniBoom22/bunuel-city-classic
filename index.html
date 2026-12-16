@@ -3,98 +3,118 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Buñuel City Classic — Sandbox 2D en Calanda, Bajo Aragón</title>
-<meta name="description" content="Buñuel City Classic: videojuego web 2D original de mundo abierto ambientado en una recreación estilizada de Calanda, Teruel. Recorre la Plaza de España, la huerta del Guadalope, Los Arcos y el embalse a pie o en coche.">
-<link rel="stylesheet" href="style.css">
+<title>Buñuel City Classic — La ciudad sin ley en 2D</title>
+<meta name="description" content="Buñuel City Classic: sandbox 2D original en Calanda, Alcañiz y Andorra, con Mohamed, Don Manolito, la TORBA, kebabs, ojos de Buñuel y mundo libre.">
+<link rel="icon" type="image/svg+xml" href="logo.svg?v=2026-12-16classic1">
+<link rel="stylesheet" href="style.css?v=2026-12-16classic1">
 </head>
 <body>
 <div id="game-wrap">
   <canvas id="game"></canvas>
 
-  <!-- HUD -->
   <div id="hud" class="hidden">
     <div id="hud-top-left">
       <canvas id="minimap" width="180" height="180"></canvas>
       <div id="zone-label">Plaza de España</div>
+      <div id="pin-label" class="hidden"></div>
     </div>
     <div id="hud-top-right">
       <div id="stars" title="Nivel de búsqueda"></div>
-      <div id="money">0 €</div>
+      <div id="money">60 €</div>
+      <div id="eyes">👁 0/33</div>
       <div id="clock">10:00</div>
       <div id="health-bar"><div id="health-fill"></div><span id="health-text">100</span></div>
       <div id="speed" class="hidden">0 km/h</div>
+      <div id="fps" class="hidden">60 FPS</div>
+      <div id="saved" class="hidden">Guardado ✓</div>
     </div>
     <div id="mission-box" class="hidden">
-      <div id="mission-title">Reparto de melocotones</div>
+      <div id="mission-title">Misión</div>
       <div id="mission-text"></div>
+      <div id="mission-dialog"></div>
       <div id="mission-timer"></div>
     </div>
+    <div id="banner" class="hidden"></div>
     <div id="toast" class="hidden"></div>
-    <div id="poi-card" class="hidden">
-      <div id="poi-name"></div>
-      <div id="poi-desc"></div>
-    </div>
+    <div id="poi-card" class="hidden"><div id="poi-name"></div><div id="poi-desc"></div></div>
     <div id="prompt" class="hidden"></div>
     <div id="hud-buttons">
+      <button id="btn-mission" title="Objetivo de misión (J)">📜</button>
       <button id="btn-mute" title="Silencio (M)">🔊</button>
       <button id="btn-pause" title="Pausa (P)">⏸</button>
-      <button id="btn-map" title="Mapa completo (Tab)">🗺</button>
+      <button id="btn-map" title="Mapa y teletransporte (Tab)">🗺</button>
     </div>
   </div>
 
-  <!-- Controles táctiles -->
   <div id="touch" class="hidden">
     <div id="joystick"><div id="joystick-knob"></div></div>
     <div id="touch-buttons">
-      <button data-btn="action">E</button>
-      <button data-btn="run">🏃</button>
-      <button data-btn="brake">🛑</button>
-      <button data-btn="horn">📯</button>
+      <button data-btn="action" class="big-action" title="Acción">✋</button>
+      <button data-btn="punch" title="Puñetazo">👊</button>
+      <button data-btn="run" title="Correr">🏃</button>
+      <button data-btn="brake" title="Freno / derrape">🛑</button>
+      <button data-btn="horn" title="Claxon">📯</button>
     </div>
   </div>
 
-  <!-- Pantalla de inicio -->
+  <div id="choice-screen" class="hidden">
+    <div class="panel choice-panel">
+      <div id="choice-name">Mohamed</div>
+      <p id="choice-text"></p>
+      <div id="choice-options"></div>
+    </div>
+  </div>
+
+  <div id="death-screen" class="hidden"><div>HAS MUERTO</div><p>Amego… había que decir que sí.</p></div>
+
   <div id="start-screen">
-    <div class="panel">
-      <div class="kicker">BAJO ARAGÓN · TERUEL</div>
-      <h1>BUÑUEL CITY<br><span>CLASSIC</span></h1>
-      <p class="tagline">La versión clásica 2D: un sandbox original en Calanda, pueblo de tambores, melocotones y piedra.
-      Recorre la Plaza de España, baja a la huerta del Guadalope, cruza Los Arcos
-      y date una vuelta hasta el embalse. A pie o en coche, tú mandas.</p>
+    <div class="panel start-panel">
+      <img class="game-logo" src="logo.svg?v=2026-12-16classic1" alt="Buñuel City: La ciudad sin ley">
+      <p class="tagline">La versión Classic 2D: Calanda, Alcañiz y Andorra en un mundo libre de tambores, melocotones, kebabs y permisos.</p>
       <button id="btn-play">▶ &nbsp;Jugar</button>
-      <div class="controls-grid">
-        <div><kbd>W A S D</kbd> / flechas</div><div>Moverse · conducir</div>
-        <div><kbd>Shift</kbd></div><div>Correr</div>
-        <div><kbd>E</kbd></div><div>Entrar / salir del coche · interactuar</div>
-        <div><kbd>Espacio</kbd></div><div>Freno de mano / derrape</div>
-        <div><kbd>H</kbd></div><div>Claxon</div>
-        <div><kbd>Tab</kbd></div><div>Mapa completo</div>
-        <div><kbd>P</kbd> / <kbd>Esc</kbd></div><div>Pausa</div>
-        <div><kbd>M</kbd></div><div>Silencio</div>
-      </div>
-      <p class="small">En móvil: joystick virtual y botones en pantalla.
-      Recoge melocotones en la huerta, haz repartos y no te metas en líos… o sí.</p>
+      <button id="btn-continue" class="secondary hidden">Continuar partida guardada</button>
+      <button id="btn-new" class="secondary hidden">Nueva partida</button>
+      <p class="small">Controles, mundo y progreso: en el menú de pausa ⏸</p>
+      <p class="small"><a href="https://berniboom22.github.io/bunuel-city/">¿Prefieres la versión 3D? Jugar a Buñuel City →</a></p>
     </div>
   </div>
 
-  <!-- Pausa -->
   <div id="pause-screen" class="hidden">
-    <div class="panel small-panel">
-      <h2>Pausa</h2>
-      <p>El tambor descansa un momento.</p>
-      <button id="btn-resume">Seguir jugando</button>
-      <button id="btn-restart" class="secondary">Reiniciar partida</button>
+    <div class="panel pause-panel">
+      <img class="pause-logo" src="logo.svg?v=2026-12-16classic1" alt="Buñuel City">
+      <div id="pause-menu">
+        <button data-pause="resume">▶ Continuar</button>
+        <button data-pause="controls" class="secondary">🎮 Cómo jugar / Controles</button>
+        <button data-pause="world" class="secondary">🌍 Mundo</button>
+        <button data-pause="missions" class="secondary">📜 Misiones y coleccionables</button>
+        <button data-pause="diary" class="secondary">🧭 Diario</button>
+        <button data-pause="sound" class="secondary">🔊 Sonido y radio</button>
+        <button data-pause="quality" class="secondary">🎨 Calidad / ajustes</button>
+        <button data-pause="restart" class="secondary danger">↺ Reiniciar historia</button>
+        <p class="small"><a href="https://berniboom22.github.io/bunuel-city/">Jugar a la versión 3D →</a></p>
+      </div>
+      <div id="pause-section" class="hidden">
+        <h2 id="pause-section-title"></h2>
+        <div id="pause-section-body"></div>
+        <button id="btn-pause-back" class="secondary">← Volver al menú</button>
+      </div>
     </div>
   </div>
 
-  <!-- Mapa completo -->
   <div id="bigmap-screen" class="hidden">
-    <canvas id="bigmap" width="900" height="650"></canvas>
-    <div class="bigmap-hint">Pulsa <kbd>Tab</kbd> o toca para cerrar</div>
+    <div class="bigmap-toolbar">
+      <strong>Mapa · toca una etiqueta para teletransportarte</strong>
+      <button id="btn-pin-mode">📌 Poner pin</button>
+      <button id="btn-pin-clear" class="secondary">Quitar pin</button>
+      <button id="btn-map-close" class="secondary">Cerrar</button>
+    </div>
+    <canvas id="bigmap" width="1100" height="680"></canvas>
+    <div class="bigmap-hint">Solo teletransporte por etiquetas · el pin solo guía</div>
   </div>
 
   <div id="fade"></div>
 </div>
-<script src="game.js"></script>
+<script src="game.js?v=2026-12-16classic1"></script>
+<script src="classic-plus.js?v=2026-12-16classic1"></script>
 </body>
 </html>

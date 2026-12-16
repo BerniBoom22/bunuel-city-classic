@@ -1373,9 +1373,9 @@ $("btn-play").addEventListener("click", startGame);
 $("btn-mute").addEventListener("click", toggleMute);
 $("btn-pause").addEventListener("click", () => togglePause());
 $("btn-map").addEventListener("click", () => toggleBigMap());
-$("btn-resume").addEventListener("click", () => togglePause(false));
-$("btn-restart").addEventListener("click", () => location.reload());
-$("bigmap-screen").addEventListener("click", () => toggleBigMap(false));
+if ($("btn-resume")) $("btn-resume").addEventListener("click", () => togglePause(false));
+if ($("btn-restart")) $("btn-restart").addEventListener("click", () => location.reload());
+$("bigmap-screen").addEventListener("click", e => { if (e.target === $("bigmap-screen")) toggleBigMap(false); });
 
 // Pantalla de fondo tras el menú: el pueblo, quieto
 G.cam.x = PLAZA.x; G.cam.y = PLAZA.y; G.cam.zoom = 0.62;
